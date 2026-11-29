@@ -36,10 +36,15 @@ func isunsupported() -> Bool {
         return true
     }
     
-    if v.majorVersion > 26 {
+    if v.majorVersion > 27 {
         return true
     }
     
+    // 27.x: no offsets of its own yet, inherits the 26.0 set
+    if v.majorVersion == 27 {
+        return false
+    }
+
     if v.majorVersion == 26 {
         if v.minorVersion > 0 { return true }
         if v.minorVersion == 0 && v.patchVersion > 1 { return true }
